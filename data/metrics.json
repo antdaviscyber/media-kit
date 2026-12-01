@@ -1,11 +1,11 @@
 {
-  "updated": "2026-11-30",
-  "period": "1 October to 29 November 2026",
+  "updated": "2026-12-01",
+  "period": "2 October to 30 November 2026",
   "instagram": {
     "followers": 104788,
-    "reel_views": 3268195,
-    "shares": 47319,
-    "saves": 33703,
+    "reel_views": 3236033,
+    "shares": 46989,
+    "saves": 33238,
     "engagement_rate": 7.7,
     "top_videos": [
       {
@@ -40,21 +40,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-01",
-      "end": "2026-11-29",
+      "start": "2026-10-02",
+      "end": "2026-11-30",
       "days": 60,
-      "label": "1 October to 29 November 2026"
+      "label": "2 October to 30 November 2026"
     },
-    "posts_in_window": 92,
-    "likes": 101252,
-    "comments": 4318,
-    "avg_views_per_post": 35524,
+    "posts_in_window": 91,
+    "likes": 100071,
+    "comments": 4285,
+    "avg_views_per_post": 35561,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 26354
+    "avg_reach_per_post": 26396
   },
   "tiktok": {
-    "views": 2917317,
-    "shares": 21071,
+    "views": 2898649,
+    "shares": 20986,
     "followers": 30995,
     "top_videos": [
       {
@@ -89,21 +89,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-01",
-      "end": "2026-11-29",
+      "start": "2026-10-02",
+      "end": "2026-11-30",
       "days": 60,
-      "label": "1 October to 29 November 2026"
+      "label": "2 October to 30 November 2026"
     },
-    "likes": 93361,
-    "comments": 6051,
+    "likes": 92365,
+    "comments": 5965,
     "engagement_rate": 4.1,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 94,
-    "avg_views_per_post": 31035,
-    "net_new_followers": 7384
+    "posts_in_window": 93,
+    "avg_views_per_post": 31168,
+    "net_new_followers": 7371
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 1 October to 29 November 2026",
+    "source": "Instagram follower insights via Metricool, 2 October to 30 November 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
@@ -141,12 +141,12 @@
     ],
     "countries_featured": 100
   },
-  "updated_pretty": "November 2026",
+  "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
     "gained": 93988,
-    "window": "February to November 2026",
-    "summary": "followers on Instagram in nine months. From 10.8K in February to 105K in November 2026.",
+    "window": "February to December 2026",
+    "summary": "followers on Instagram in ten months. From 10.8K in February to 105K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
     "points": [
       {
@@ -178,6 +178,11 @@
         "label": "Nov",
         "date": "2026-11-30",
         "followers": 104788
+      },
+      {
+        "label": "Dec",
+        "date": "2026-12-01",
+        "followers": 104788
       }
     ],
     "start_month": "2026-02",
@@ -188,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "30 November 2026, 08:24 UK time",
-  "updated_iso": "2026-11-30T08:24+00:00",
+  "updated_label": "1 December 2026, 02:05 UK time",
+  "updated_iso": "2026-12-01T02:05+00:00",
   "clients": {
     "companies": [
       "General Mills",
