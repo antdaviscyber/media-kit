@@ -1,109 +1,109 @@
 {
-  "updated": "2026-12-01",
-  "period": "2 October to 30 November 2026",
+  "updated": "2026-12-02",
+  "period": "3 October to 1 December 2026",
   "instagram": {
-    "followers": 104788,
-    "reel_views": 3236033,
-    "shares": 46989,
-    "saves": 33238,
+    "followers": 104874,
+    "reel_views": 3263310,
+    "shares": 47102,
+    "saves": 33442,
     "engagement_rate": 7.7,
     "top_videos": [
       {
-        "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
-        "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 324666,
-        "date": "2026-11-12"
-      },
-      {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 324302,
+        "views": 325250,
         "date": "2026-11-09"
+      },
+      {
+        "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
+        "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
+        "views": 324677,
+        "date": "2026-11-12"
       },
       {
         "title": "Three days after the FAA put an AI tool in every air traffic control...",
         "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237417,
+        "views": 237444,
         "date": "2026-11-14"
       },
       {
         "title": "What’s going on?",
         "desc": "Is the internet broken?",
-        "views": 148670,
+        "views": 148696,
         "date": "2026-11-13"
       },
       {
         "title": "Websites across Europe went offline on purpose on 21 October 2026...",
         "desc": "Finland’s government web services, French government sites, Dutch public bodies, hospitals and schools all took...",
-        "views": 135018,
+        "views": 135026,
         "date": "2026-10-21"
       }
     ],
     "window": {
-      "start": "2026-10-02",
-      "end": "2026-11-30",
+      "start": "2026-10-03",
+      "end": "2026-12-01",
       "days": 60,
-      "label": "2 October to 30 November 2026"
+      "label": "3 October to 1 December 2026"
     },
-    "posts_in_window": 91,
-    "likes": 100071,
-    "comments": 4285,
-    "avg_views_per_post": 35561,
+    "posts_in_window": 93,
+    "likes": 100901,
+    "comments": 4304,
+    "avg_views_per_post": 35089,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 26396
+    "avg_reach_per_post": 26044
   },
   "tiktok": {
-    "views": 2898649,
-    "shares": 20986,
-    "followers": 30995,
+    "views": 2923617,
+    "shares": 21085,
+    "followers": 31055,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 579764,
+        "views": 579788,
         "date": "2026-11-12"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 234049,
+        "views": 234100,
         "date": "2026-11-14"
       },
       {
         "title": "Revolut was hit by a major outage this morning and a Google Cloud...",
         "desc": "Monzo built a backup bank for exactly this",
-        "views": 218474,
+        "views": 218478,
         "date": "2026-10-20"
       },
       {
         "title": "79 organisations hacked without a password, according to Huntress...",
         "desc": "The MFA prompt did not stop them",
-        "views": 158252,
+        "views": 158479,
         "date": "2026-10-23"
       },
       {
         "title": "Websites across Europe went dark on purpose today after two critical...",
         "desc": "Only 1.3% of flaws found with AI tools have been seen in real attacks, but this one affects a huge share of the web",
-        "views": 137822,
+        "views": 137827,
         "date": "2026-10-21"
       }
     ],
     "window": {
-      "start": "2026-10-02",
-      "end": "2026-11-30",
+      "start": "2026-10-03",
+      "end": "2026-12-01",
       "days": 60,
-      "label": "2 October to 30 November 2026"
+      "label": "3 October to 1 December 2026"
     },
-    "likes": 92365,
-    "comments": 5965,
+    "likes": 93232,
+    "comments": 6057,
     "engagement_rate": 4.1,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 93,
-    "avg_views_per_post": 31168,
-    "net_new_followers": 7371
+    "posts_in_window": 95,
+    "avg_views_per_post": 30775,
+    "net_new_followers": 7417
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 2 October to 30 November 2026",
+    "source": "Instagram follower insights via Metricool, 3 October to 1 December 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
@@ -144,7 +144,7 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 93988,
+    "gained": 94074,
     "window": "February to December 2026",
     "summary": "followers on Instagram in ten months. From 10.8K in February to 105K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
@@ -181,8 +181,8 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-01",
-        "followers": 104788
+        "date": "2026-12-02",
+        "followers": 104874
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "1 December 2026, 02:05 UK time",
-  "updated_iso": "2026-12-01T02:05+00:00",
+  "updated_label": "2 December 2026, 02:33 UK time",
+  "updated_iso": "2026-12-02T02:33+00:00",
   "clients": {
     "companies": [
       "General Mills",
