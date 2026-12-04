@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "4 December 2026, 07:56 UK time",
-  "updated_iso": "2026-12-04T07:56+00:00",
+  "updated_label": "4 December 2026, 11:37 UK time",
+  "updated_iso": "2026-12-04T11:37+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -227,5 +227,9 @@
       "the USA",
       "Malaysia"
     ]
+  },
+  "linkedin": {
+    "followers": 4971,
+    "updated": "2026-12-04"
   }
 }
