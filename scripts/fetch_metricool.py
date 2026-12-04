@@ -13,6 +13,8 @@ Everything is calculated from Metricool (window = the 60 days ending yesterday, 
   TikTok:    followers, views, posts published, average views per post,
              engagement rate, likes, comments, shares, net new followers,
              top five videos.
+  LinkedIn:  followers (personal profile). Optional: if Metricool does not return it,
+             the last good figure is kept and the rest of the refresh carries on.
   Growth:    the Instagram growth chart and the "+36K" headline.
 
 Totals count posts PUBLISHED inside the window, because that is how Metricool
@@ -243,6 +245,25 @@ def main(path=PATH):
             views_of=lambda v: float(v.get("viewCount") or 0)),
     })
 
+    # ---- LinkedIn (optional, never blocks the Instagram and TikTok refresh) ----
+    li = data.setdefault("linkedin", {})
+    li_followers = None
+    for metric in ("followers", "followers_count"):
+        try:
+            _, li_followers = latest_and_earliest(api(
+                "timelines", metric=metric, network="linkedin", subject="account",
+                timezone=TZ_NAME, **ig_now))
+            if li_followers and li_followers > 0:
+                break
+        except Exception as exc:  # try the next metric name, then give up quietly
+            print(f"LinkedIn followers via '{metric}' not available: {exc}", file=sys.stderr)
+            li_followers = None
+    if li_followers and li_followers > 0:
+        li["followers"] = int(li_followers)
+        li["updated"] = today.isoformat()
+    else:
+        print("LinkedIn followers not refreshed, keeping the last good figure", file=sys.stderr)
+
     # ---- Growth chart (first point is fixed history from before Metricool) ----
     g = data["growth"]
     pts = g["points"]
@@ -289,7 +310,8 @@ def main(path=PATH):
         f.write("\n")
     print(f"metrics.json updated for {label}: IG {ig_followers:,.0f} followers, "
           f"{len(reels)} reels, {ig_views:,} views; TikTok {tt_last:,.0f} followers, "
-          f"{len(vids)} posts, {tt_views:,} views")
+          f"{len(vids)} posts, {tt_views:,} views; LinkedIn "
+          f"{(str(li.get('followers')) if li.get('followers') else 'not refreshed')} followers")
 
 
 if __name__ == "__main__":
