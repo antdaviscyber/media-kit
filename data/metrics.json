@@ -1,116 +1,116 @@
 {
-  "updated": "2026-12-05",
-  "period": "6 October to 4 December 2026",
+  "updated": "2026-12-06",
+  "period": "7 October to 5 December 2026",
   "instagram": {
-    "followers": 105455,
-    "reel_views": 3496006,
-    "shares": 51702,
-    "saves": 36007,
+    "followers": 105489,
+    "reel_views": 3509479,
+    "shares": 51779,
+    "saves": 36210,
     "engagement_rate": 7.7,
     "top_videos": [
       {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 327521,
+        "views": 327868,
         "date": "2026-11-09"
       },
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
         "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 324718,
+        "views": 324728,
         "date": "2026-11-12"
       },
       {
         "title": "Three days after the FAA put an AI tool in every air traffic control...",
         "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237534,
+        "views": 237553,
         "date": "2026-11-14"
       },
       {
         "title": "What’s going on?",
         "desc": "Is the internet broken?",
-        "views": 148754,
+        "views": 148763,
         "date": "2026-11-13"
       },
       {
         "title": "Websites across Europe went offline on purpose on 21 October 2026...",
         "desc": "Finland’s government web services, French government sites, Dutch public bodies, hospitals and schools all took...",
-        "views": 135045,
+        "views": 135046,
         "date": "2026-10-21"
       }
     ],
     "window": {
-      "start": "2026-10-06",
-      "end": "2026-12-04",
+      "start": "2026-10-07",
+      "end": "2026-12-05",
       "days": 60,
-      "label": "6 October to 4 December 2026"
+      "label": "7 October to 5 December 2026"
     },
-    "posts_in_window": 100,
-    "likes": 107605,
-    "comments": 4652,
-    "avg_views_per_post": 34960,
+    "posts_in_window": 101,
+    "likes": 108268,
+    "comments": 4699,
+    "avg_views_per_post": 34747,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 25941
+    "avg_reach_per_post": 25784
   },
   "tiktok": {
-    "views": 3194406,
-    "shares": 23905,
-    "followers": 31227,
+    "views": 3222190,
+    "shares": 24340,
+    "followers": 31258,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 579927,
+        "views": 579967,
         "date": "2026-11-12"
+      },
+      {
+        "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
+        "desc": "Check yours today in Settings, General, Software Update",
+        "views": 237897,
+        "date": "2026-12-02"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 234276,
+        "views": 234302,
         "date": "2026-11-14"
       },
       {
         "title": "Revolut was hit by a major outage this morning and a Google Cloud...",
         "desc": "Monzo built a backup bank for exactly this",
-        "views": 218509,
+        "views": 218518,
         "date": "2026-10-20"
-      },
-      {
-        "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
-        "desc": "Check yours today in Settings, General, Software Update",
-        "views": 192858,
-        "date": "2026-12-02"
       },
       {
         "title": "79 organisations hacked without a password, according to Huntress...",
         "desc": "The MFA prompt did not stop them",
-        "views": 159113,
+        "views": 159301,
         "date": "2026-10-23"
       }
     ],
     "window": {
-      "start": "2026-10-06",
-      "end": "2026-12-04",
+      "start": "2026-10-07",
+      "end": "2026-12-05",
       "days": 60,
-      "label": "6 October to 4 December 2026"
+      "label": "7 October to 5 December 2026"
     },
-    "likes": 105725,
-    "comments": 6722,
+    "likes": 108019,
+    "comments": 6804,
     "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 103,
-    "avg_views_per_post": 31014,
-    "net_new_followers": 7479
+    "posts_in_window": 104,
+    "avg_views_per_post": 30983,
+    "net_new_followers": 7498
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 6 October to 4 December 2026",
+    "source": "Instagram follower insights via Metricool, 7 October to 5 December 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
       "25-34": 16.7,
       "35-44": 34.5,
       "45-54": 28.5,
-      "55-64": 13.8,
+      "55-64": 13.9,
       "65+": 4.7
     },
     "age_35_54_pct": 63.0,
@@ -144,7 +144,7 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 94655,
+    "gained": 94689,
     "window": "February to December 2026",
     "summary": "followers on Instagram in ten months. From 10.8K in February to 105K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
@@ -181,8 +181,8 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-05",
-        "followers": 105455
+        "date": "2026-12-06",
+        "followers": 105489
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "5 December 2026, 20:30 UK time",
-  "updated_iso": "2026-12-05T20:30+00:00",
+  "updated_label": "6 December 2026, 07:35 UK time",
+  "updated_iso": "2026-12-06T07:35+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -230,6 +230,6 @@
   },
   "linkedin": {
     "followers": 4982,
-    "updated": "2026-12-05"
+    "updated": "2026-12-06"
   }
 }
