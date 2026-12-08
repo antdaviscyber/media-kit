@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-07",
-  "period": "8 October to 6 December 2026",
+  "updated": "2026-12-08",
+  "period": "9 October to 7 December 2026",
   "instagram": {
     "followers": 105521,
-    "reel_views": 3527299,
-    "shares": 51999,
-    "saves": 36374,
+    "reel_views": 3507109,
+    "shares": 51789,
+    "saves": 36252,
     "engagement_rate": 7.7,
     "top_videos": [
       {
@@ -40,21 +40,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-08",
-      "end": "2026-12-06",
+      "start": "2026-10-09",
+      "end": "2026-12-07",
       "days": 60,
-      "label": "8 October to 6 December 2026"
+      "label": "9 October to 7 December 2026"
     },
-    "posts_in_window": 101,
-    "likes": 108888,
-    "comments": 4716,
-    "avg_views_per_post": 34924,
+    "posts_in_window": 100,
+    "likes": 108371,
+    "comments": 4709,
+    "avg_views_per_post": 35071,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 25908
+    "avg_reach_per_post": 26009
   },
   "tiktok": {
-    "views": 3243772,
-    "shares": 24498,
+    "views": 3199123,
+    "shares": 24285,
     "followers": 31281,
     "top_videos": [
       {
@@ -89,21 +89,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-08",
-      "end": "2026-12-06",
+      "start": "2026-10-09",
+      "end": "2026-12-07",
       "days": 60,
-      "label": "8 October to 6 December 2026"
+      "label": "9 October to 7 December 2026"
     },
-    "likes": 108760,
-    "comments": 6849,
+    "likes": 107260,
+    "comments": 6754,
     "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 104,
-    "avg_views_per_post": 31190,
-    "net_new_followers": 7489
+    "posts_in_window": 103,
+    "avg_views_per_post": 31059,
+    "net_new_followers": 7439
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 8 October to 6 December 2026",
+    "source": "Instagram follower insights via Metricool, 9 October to 7 December 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
@@ -181,7 +181,7 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "followers": 105521
       }
     ],
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "7 December 2026, 08:15 UK time",
-  "updated_iso": "2026-12-07T08:15+00:00",
+  "updated_label": "8 December 2026, 02:01 UK time",
+  "updated_iso": "2026-12-08T02:01+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -229,7 +229,7 @@
     ]
   },
   "linkedin": {
-    "followers": 4984,
-    "updated": "2026-12-07"
+    "followers": 4989,
+    "updated": "2026-12-08"
   }
 }
