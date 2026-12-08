@@ -2,40 +2,40 @@
   "updated": "2026-12-08",
   "period": "9 October to 7 December 2026",
   "instagram": {
-    "followers": 105521,
-    "reel_views": 3507109,
-    "shares": 51789,
-    "saves": 36252,
-    "engagement_rate": 7.7,
+    "followers": 106134,
+    "reel_views": 3653309,
+    "shares": 57120,
+    "saves": 38936,
+    "engagement_rate": 8.0,
     "top_videos": [
       {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 328390,
+        "views": 329089,
         "date": "2026-11-09"
       },
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
         "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 324737,
+        "views": 324751,
         "date": "2026-11-12"
       },
       {
         "title": "Three days after the FAA put an AI tool in every air traffic control...",
         "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237591,
+        "views": 237626,
         "date": "2026-11-14"
       },
       {
         "title": "What’s going on?",
         "desc": "Is the internet broken?",
-        "views": 148773,
+        "views": 148781,
         "date": "2026-11-13"
       },
       {
         "title": "Websites across Europe went offline on purpose on 21 October 2026...",
         "desc": "Finland’s government web services, French government sites, Dutch public bodies, hospitals and schools all took...",
-        "views": 135048,
+        "views": 135052,
         "date": "2026-10-21"
       }
     ],
@@ -45,46 +45,46 @@
       "days": 60,
       "label": "9 October to 7 December 2026"
     },
-    "posts_in_window": 100,
-    "likes": 108371,
-    "comments": 4709,
-    "avg_views_per_post": 35071,
+    "posts_in_window": 102,
+    "likes": 116234,
+    "comments": 5090,
+    "avg_views_per_post": 35817,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 26009
+    "avg_reach_per_post": 26517
   },
   "tiktok": {
-    "views": 3199123,
-    "shares": 24285,
-    "followers": 31281,
+    "views": 3253739,
+    "shares": 24956,
+    "followers": 31381,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 579995,
+        "views": 580015,
         "date": "2026-11-12"
       },
       {
         "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
         "desc": "Check yours today in Settings, General, Software Update",
-        "views": 251265,
+        "views": 267849,
         "date": "2026-12-02"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 234340,
+        "views": 234405,
         "date": "2026-11-14"
       },
       {
         "title": "Revolut was hit by a major outage this morning and a Google Cloud...",
         "desc": "Monzo built a backup bank for exactly this",
-        "views": 218524,
+        "views": 218534,
         "date": "2026-10-20"
       },
       {
         "title": "79 organisations hacked without a password, according to Huntress...",
         "desc": "The MFA prompt did not stop them",
-        "views": 159525,
+        "views": 159794,
         "date": "2026-10-23"
       }
     ],
@@ -94,20 +94,20 @@
       "days": 60,
       "label": "9 October to 7 December 2026"
     },
-    "likes": 107260,
-    "comments": 6754,
-    "engagement_rate": 4.3,
+    "likes": 109932,
+    "comments": 6959,
+    "engagement_rate": 4.4,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 103,
-    "avg_views_per_post": 31059,
-    "net_new_followers": 7439
+    "posts_in_window": 105,
+    "avg_views_per_post": 30988,
+    "net_new_followers": 7539
   },
   "audience": {
     "source": "Instagram follower insights via Metricool, 9 October to 7 December 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
-      "25-34": 16.7,
+      "25-34": 16.6,
       "35-44": 34.5,
       "45-54": 28.5,
       "55-64": 13.9,
@@ -144,7 +144,7 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 94721,
+    "gained": 95334,
     "window": "February to December 2026",
     "summary": "followers on Instagram in ten months. From 10.8K in February to 106K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
@@ -182,7 +182,7 @@
       {
         "label": "Dec",
         "date": "2026-12-08",
-        "followers": 105521
+        "followers": 106134
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "8 December 2026, 02:01 UK time",
-  "updated_iso": "2026-12-08T02:01+00:00",
+  "updated_label": "8 December 2026, 16:33 UK time",
+  "updated_iso": "2026-12-08T16:33+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -229,7 +229,7 @@
     ]
   },
   "linkedin": {
-    "followers": 4989,
+    "followers": 4998,
     "updated": "2026-12-08"
   }
 }
