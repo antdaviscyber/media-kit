@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-08",
-  "period": "9 October to 7 December 2026",
+  "updated": "2026-12-09",
+  "period": "10 October to 8 December 2026",
   "instagram": {
     "followers": 106134,
     "reel_views": 3653309,
@@ -40,10 +40,10 @@
       }
     ],
     "window": {
-      "start": "2026-10-09",
-      "end": "2026-12-07",
+      "start": "2026-10-10",
+      "end": "2026-12-08",
       "days": 60,
-      "label": "9 October to 7 December 2026"
+      "label": "10 October to 8 December 2026"
     },
     "posts_in_window": 102,
     "likes": 116234,
@@ -89,10 +89,10 @@
       }
     ],
     "window": {
-      "start": "2026-10-09",
-      "end": "2026-12-07",
+      "start": "2026-10-10",
+      "end": "2026-12-08",
       "days": 60,
-      "label": "9 October to 7 December 2026"
+      "label": "10 October to 8 December 2026"
     },
     "likes": 109932,
     "comments": 6959,
@@ -100,10 +100,10 @@
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
     "posts_in_window": 105,
     "avg_views_per_post": 30988,
-    "net_new_followers": 7539
+    "net_new_followers": 7523
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 9 October to 7 December 2026",
+    "source": "Instagram follower insights via Metricool, 10 October to 8 December 2026",
     "male_pct": 71.5,
     "female_pct": 28.5,
     "age": {
@@ -181,7 +181,7 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "followers": 106134
       }
     ],
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "8 December 2026, 18:29 UK time",
-  "updated_iso": "2026-12-08T18:29+00:00",
+  "updated_label": "9 December 2026, 00:06 UK time",
+  "updated_iso": "2026-12-09T00:06+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -230,6 +230,6 @@
   },
   "linkedin": {
     "followers": 4998,
-    "updated": "2026-12-08"
+    "updated": "2026-12-09"
   }
 }
