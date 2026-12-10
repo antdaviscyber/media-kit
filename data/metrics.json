@@ -2,41 +2,41 @@
   "updated": "2026-12-10",
   "period": "11 October to 9 December 2026",
   "instagram": {
-    "followers": 107839,
-    "reel_views": 4001782,
-    "shares": 71344,
-    "saves": 42700,
+    "followers": 111162,
+    "reel_views": 4442389,
+    "shares": 81312,
+    "saves": 46777,
     "engagement_rate": 8.3,
     "top_videos": [
       {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 329599,
+        "views": 330166,
         "date": "2026-11-09"
-      },
-      {
-        "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
-        "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 324772,
-        "date": "2026-11-12"
       },
       {
         "title": "Someone is selling what they claim is the personal data of 10.3...",
         "desc": "Names, birthdays, home addresses, phone numbers and Everyday Rewards card numbers",
-        "views": 267207,
+        "views": 328090,
         "date": "2026-12-07"
+      },
+      {
+        "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
+        "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
+        "views": 324800,
+        "date": "2026-11-12"
       },
       {
         "title": "Three days after the FAA put an AI tool in every air traffic control...",
         "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237654,
+        "views": 237684,
         "date": "2026-11-14"
       },
       {
-        "title": "What’s going on?",
-        "desc": "Is the internet broken?",
-        "views": 148797,
-        "date": "2026-11-13"
+        "title": "I said I wouldn’t use Meta’s Muse",
+        "desc": "One of you does, and Muse told him it had been reading his WhatsApp messages from his notifications, even with the...",
+        "views": 157291,
+        "date": "2026-12-07"
       }
     ],
     "window": {
@@ -45,47 +45,47 @@
       "days": 60,
       "label": "11 October to 9 December 2026"
     },
-    "posts_in_window": 105,
-    "likes": 128178,
-    "comments": 5699,
-    "avg_views_per_post": 38112,
+    "posts_in_window": 108,
+    "likes": 140689,
+    "comments": 6209,
+    "avg_views_per_post": 41133,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 28303
+    "avg_reach_per_post": 30659
   },
   "tiktok": {
-    "views": 3395122,
-    "shares": 26181,
-    "followers": 31600,
+    "views": 3783883,
+    "shares": 29180,
+    "followers": 32886,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 580040,
+        "views": 580066,
         "date": "2026-11-12"
       },
       {
         "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
         "desc": "Check yours today in Settings, General, Software Update",
-        "views": 283577,
+        "views": 289408,
         "date": "2026-12-02"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 234443,
+        "views": 234483,
         "date": "2026-11-14"
       },
       {
         "title": "Revolut was hit by a major outage this morning and a Google Cloud...",
         "desc": "Monzo built a backup bank for exactly this",
-        "views": 218539,
+        "views": 218558,
         "date": "2026-10-20"
       },
       {
-        "title": "79 organisations hacked without a password, according to Huntress...",
-        "desc": "The MFA prompt did not stop them",
-        "views": 159979,
-        "date": "2026-10-23"
+        "title": "Hargreaves Lansdown hacked, reportedly through its AI chatbot",
+        "desc": "NI numbers and account values taken",
+        "views": 160603,
+        "date": "2026-12-09"
       }
     ],
     "window": {
@@ -94,38 +94,38 @@
       "days": 60,
       "label": "11 October to 9 December 2026"
     },
-    "likes": 114320,
-    "comments": 7324,
-    "engagement_rate": 4.4,
+    "likes": 125636,
+    "comments": 7987,
+    "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 108,
-    "avg_views_per_post": 31436,
-    "net_new_followers": 7727
+    "posts_in_window": 111,
+    "avg_views_per_post": 34089,
+    "net_new_followers": 9013
   },
   "audience": {
     "source": "Instagram follower insights via Metricool, 11 October to 9 December 2026",
-    "male_pct": 71.2,
-    "female_pct": 28.8,
+    "male_pct": 70.5,
+    "female_pct": 29.5,
     "age": {
       "25-34": 16.6,
-      "35-44": 34.4,
+      "35-44": 34.3,
       "45-54": 28.6,
-      "55-64": 13.9,
+      "55-64": 14.0,
       "65+": 4.8
     },
     "age_35_54_pct": 62.9,
     "countries": [
       {
         "name": "United Kingdom",
-        "pct": 30.1
+        "pct": 29.8
       },
       {
         "name": "United States",
-        "pct": 16.5
+        "pct": 16.3
       },
       {
         "name": "Australia",
-        "pct": 8.4
+        "pct": 9.5
       }
     ]
   },
@@ -144,9 +144,9 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 97039,
+    "gained": 100362,
     "window": "February to December 2026",
-    "summary": "followers on Instagram in ten months. From 10.8K in February to 108K in December 2026.",
+    "summary": "followers on Instagram in ten months. From 10.8K in February to 111K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
     "points": [
       {
@@ -182,7 +182,7 @@
       {
         "label": "Dec",
         "date": "2026-12-10",
-        "followers": 107839
+        "followers": 111162
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "10 December 2026, 03:03 UK time",
-  "updated_iso": "2026-12-10T03:03+00:00",
+  "updated_label": "10 December 2026, 16:10 UK time",
+  "updated_iso": "2026-12-10T16:10+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -229,7 +229,7 @@
     ]
   },
   "linkedin": {
-    "followers": 5006,
+    "followers": 5044,
     "updated": "2026-12-10"
   }
 }
