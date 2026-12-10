@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-09",
-  "period": "10 October to 8 December 2026",
+  "updated": "2026-12-10",
+  "period": "11 October to 9 December 2026",
   "instagram": {
     "followers": 107839,
     "reel_views": 4001782,
@@ -40,10 +40,10 @@
       }
     ],
     "window": {
-      "start": "2026-10-10",
-      "end": "2026-12-08",
+      "start": "2026-10-11",
+      "end": "2026-12-09",
       "days": 60,
-      "label": "10 October to 8 December 2026"
+      "label": "11 October to 9 December 2026"
     },
     "posts_in_window": 105,
     "likes": 128178,
@@ -89,10 +89,10 @@
       }
     ],
     "window": {
-      "start": "2026-10-10",
-      "end": "2026-12-08",
+      "start": "2026-10-11",
+      "end": "2026-12-09",
       "days": 60,
-      "label": "10 October to 8 December 2026"
+      "label": "11 October to 9 December 2026"
     },
     "likes": 114320,
     "comments": 7324,
@@ -100,10 +100,10 @@
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
     "posts_in_window": 108,
     "avg_views_per_post": 31436,
-    "net_new_followers": 7742
+    "net_new_followers": 7727
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 10 October to 8 December 2026",
+    "source": "Instagram follower insights via Metricool, 11 October to 9 December 2026",
     "male_pct": 71.2,
     "female_pct": 28.8,
     "age": {
@@ -181,7 +181,7 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "followers": 107839
       }
     ],
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "9 December 2026, 11:24 UK time",
-  "updated_iso": "2026-12-09T11:24+00:00",
+  "updated_label": "10 December 2026, 03:03 UK time",
+  "updated_iso": "2026-12-10T03:03+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -229,7 +229,7 @@
     ]
   },
   "linkedin": {
-    "followers": 4998,
-    "updated": "2026-12-09"
+    "followers": 5006,
+    "updated": "2026-12-10"
   }
 }
