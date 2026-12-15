@@ -1,114 +1,114 @@
 {
-  "updated": "2026-12-14",
-  "period": "15 October to 13 December 2026",
+  "updated": "2026-12-15",
+  "period": "16 October to 14 December 2026",
   "instagram": {
-    "followers": 117290,
-    "reel_views": 5281590,
-    "shares": 94910,
-    "saves": 53252,
+    "followers": 117571,
+    "reel_views": 5341551,
+    "shares": 95690,
+    "saves": 54006,
     "engagement_rate": 7.9,
     "top_videos": [
       {
         "title": "Someone is selling what they claim is the personal data of 10.3...",
         "desc": "Names, birthdays, home addresses, phone numbers and Everyday Rewards card numbers",
-        "views": 390885,
+        "views": 394997,
         "date": "2026-12-07"
       },
       {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 333680,
+        "views": 334624,
         "date": "2026-11-09"
       },
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
         "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 324985,
+        "views": 325065,
         "date": "2026-11-12"
       },
       {
         "title": "Three days after the FAA put an AI tool in every air traffic control...",
         "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237820,
+        "views": 237836,
         "date": "2026-11-14"
       },
       {
         "title": "GCHQ is telling UK organisations to patch this one now",
         "desc": "NemesIIS is a 9.8 critical flaw in Microsoft’s web server stack",
-        "views": 229110,
+        "views": 231166,
         "date": "2026-12-09"
       }
     ],
     "window": {
-      "start": "2026-10-15",
-      "end": "2026-12-13",
+      "start": "2026-10-16",
+      "end": "2026-12-14",
       "days": 60,
-      "label": "15 October to 13 December 2026"
+      "label": "16 October to 14 December 2026"
     },
-    "posts_in_window": 119,
-    "likes": 159511,
-    "comments": 6794,
-    "avg_views_per_post": 44383,
+    "posts_in_window": 120,
+    "likes": 161104,
+    "comments": 6834,
+    "avg_views_per_post": 44513,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 33321
+    "avg_reach_per_post": 33403
   },
   "tiktok": {
-    "views": 4444774,
-    "shares": 34080,
-    "followers": 35290,
+    "views": 4509838,
+    "shares": 34387,
+    "followers": 35517,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 580181,
+        "views": 580256,
         "date": "2026-11-12"
-      },
-      {
-        "title": "Hargreaves Lansdown hacked, reportedly through its AI chatbot",
-        "desc": "NI numbers and account values taken",
-        "views": 297733,
-        "date": "2026-12-09"
       },
       {
         "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
         "desc": "Check yours today in Settings, General, Software Update",
-        "views": 297028,
+        "views": 299676,
         "date": "2026-12-02"
+      },
+      {
+        "title": "Hargreaves Lansdown hacked, reportedly through its AI chatbot",
+        "desc": "NI numbers and account values taken",
+        "views": 298752,
+        "date": "2026-12-09"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 234694,
+        "views": 234758,
         "date": "2026-11-14"
       },
       {
         "title": "Revolut was hit by a major outage this morning and a Google Cloud...",
         "desc": "Monzo built a backup bank for exactly this",
-        "views": 218689,
+        "views": 218711,
         "date": "2026-10-20"
       }
     ],
     "window": {
-      "start": "2026-10-15",
-      "end": "2026-12-13",
+      "start": "2026-10-16",
+      "end": "2026-12-14",
       "days": 60,
-      "label": "15 October to 13 December 2026"
+      "label": "16 October to 14 December 2026"
     },
-    "likes": 146578,
-    "comments": 9016,
+    "likes": 148471,
+    "comments": 9094,
     "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 121,
-    "avg_views_per_post": 36734,
-    "net_new_followers": 11201
+    "posts_in_window": 122,
+    "avg_views_per_post": 36966,
+    "net_new_followers": 11373
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 15 October to 13 December 2026",
+    "source": "Instagram follower insights via Metricool, 16 October to 14 December 2026",
     "male_pct": 69.4,
     "female_pct": 30.6,
     "age": {
       "25-34": 16.3,
-      "35-44": 34.3,
+      "35-44": 34.2,
       "45-54": 28.7,
       "55-64": 14.2,
       "65+": 4.8
@@ -117,15 +117,15 @@
     "countries": [
       {
         "name": "United Kingdom",
-        "pct": 32.1
+        "pct": 32.2
       },
       {
         "name": "United States",
-        "pct": 15.2
+        "pct": 15.1
       },
       {
         "name": "Australia",
-        "pct": 11.1
+        "pct": 11.2
       }
     ]
   },
@@ -144,9 +144,9 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 106490,
+    "gained": 106771,
     "window": "February to December 2026",
-    "summary": "followers on Instagram in ten months. From 10.8K in February to 117K in December 2026.",
+    "summary": "followers on Instagram in ten months. From 10.8K in February to 118K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
     "points": [
       {
@@ -181,8 +181,8 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-14",
-        "followers": 117290
+        "date": "2026-12-15",
+        "followers": 117571
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "14 December 2026, 14:08 UK time",
-  "updated_iso": "2026-12-14T14:08+00:00",
+  "updated_label": "15 December 2026, 13:57 UK time",
+  "updated_iso": "2026-12-15T13:57+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -229,7 +229,7 @@
     ]
   },
   "linkedin": {
-    "followers": 5081,
-    "updated": "2026-12-14"
+    "followers": 5094,
+    "updated": "2026-12-15"
   }
 }
