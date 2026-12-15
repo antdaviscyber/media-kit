@@ -13,6 +13,9 @@ Everything is calculated from Metricool (window = the 60 days ending yesterday, 
   TikTok:    followers, views, posts published, average views per post,
              engagement rate, likes, comments, shares, net new followers,
              top five videos.
+  Facebook:  followers, reel views, reels published, average views per reel.
+             Optional and non-blocking: if a Facebook call fails, the last good
+             figures are kept and the rest of the refresh carries on.
   LinkedIn:  followers (personal profile). Optional: if Metricool does not return it,
              the last good figure is kept and the rest of the refresh carries on.
   Growth:    the Instagram growth chart and the "+36K" headline.
@@ -244,6 +247,58 @@ def main(path=PATH):
             text_of=lambda v: v.get("title") or v.get("videoDescription", ""),
             views_of=lambda v: float(v.get("viewCount") or 0)),
     })
+
+    # ---- Facebook (reels drive the views; optional and non-blocking like LinkedIn,
+    #      so an unexpected field here never stops the IG / TikTok / LinkedIn refresh) ----
+    fb = data.setdefault("facebook", {})
+
+    def fb_num(item, *keys):
+        for k in keys:
+            v = item.get(k)
+            if v not in (None, ""):
+                return float(v)
+        return 0.0
+
+    try:
+        fb_reels = rows(api("reels/facebook", **{"from": frm, "to": to}))
+        fb_views = int(sum(fb_num(r, "views", "videoViews", "impressions", "reach") for r in fb_reels))
+        if not fb_reels or fb_views <= 0:
+            raise RuntimeError("no Facebook reels / views returned for the window")
+
+        fb_followers = None
+        for metric in ("followers", "page_likes", "fans", "followers_count"):
+            try:
+                _, fb_followers = latest_and_earliest(api(
+                    "timelines", metric=metric, network="facebook", subject="account",
+                    timezone=TZ_NAME, **ig_now))
+                if fb_followers and fb_followers > 0:
+                    break
+            except Exception:
+                fb_followers = None
+
+        fb_page_views = None  # all content, not just reels
+        try:
+            fb_posts = rows(api("posts/facebook", **{"from": frm, "to": to}))
+            fb_page_views = int(sum(fb_num(p, "videoViews", "impressions", "views", "reach") for p in fb_posts))
+        except Exception:
+            fb_page_views = None
+
+        fb.update({
+            "followers": int(fb_followers) if fb_followers and fb_followers > 0 else fb.get("followers"),
+            "reel_views": fb_views,
+            "posts_in_window": len(fb_reels),
+            "avg_views_per_post": round(fb_views / len(fb_reels)),
+            "note": "likes and comments only",
+            "window": window,
+            "updated": today.isoformat(),
+        })
+        if fb_page_views and fb_page_views > fb_views:
+            fb["page_media_views"] = fb_page_views
+        print(f"Facebook refreshed: "
+              f"{(str(fb.get('followers')) if fb.get('followers') else 'followers kept')}, "
+              f"{len(fb_reels)} reels, {fb_views:,} views", file=sys.stderr)
+    except Exception as exc:
+        print(f"Facebook not refreshed, keeping the last good figures: {exc}", file=sys.stderr)
 
     # ---- LinkedIn (optional, never blocks the Instagram and TikTok refresh) ----
     li = data.setdefault("linkedin", {})
