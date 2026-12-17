@@ -13,6 +13,8 @@ Everything is calculated from Metricool (window = the 60 days ending yesterday, 
   TikTok:    followers, views, posts published, average views per post,
              engagement rate, likes, comments, shares, net new followers,
              top five videos.
+  Facebook:  reel views and reels published (from reels/facebook), average views
+             per reel, and page followers. Optional and non-blocking.
   LinkedIn:  followers (personal profile). Optional: if Metricool does not return it,
              the last good figure is kept and the rest of the refresh carries on.
   Growth:    the Instagram growth chart and the "+36K" headline.
@@ -97,15 +99,6 @@ def latest_and_earliest(timeline):
         raise RuntimeError("timeline came back empty")
     pts.sort()
     return pts[0][1], pts[-1][1]
-
-
-def timeline_sum(timeline):
-    """Sum every daily value across a timelines response (for SUM metrics)."""
-    total = 0.0
-    for series in rows(timeline):
-        for p in series.get("values", []):
-            total += float(p.get("value") or 0)
-    return total
 
 
 def clean_caption(text):
@@ -254,81 +247,79 @@ def main(path=PATH):
             views_of=lambda v: float(v.get("viewCount") or 0)),
     })
 
-    # ---- Facebook (DIAGNOSTIC build: prints what each likely route returns so the
-    #      exact field/endpoint can be locked in. Non-blocking: never stops the rest.) ----
-    import json as _json
+    # ---- Facebook ----
+    #  Reels: confirmed working on reels/facebook; views = blueReelsPlayCount (Meta's name).
+    #  Followers: timelines rejects Facebook, so probe the likely account endpoints and
+    #  keep the last good figure if none answers. Non-blocking throughout.
     fb = data.setdefault("facebook", {})
 
-    def _diag(label, payload):
-        kind = type(payload).__name__
-        top = list(payload.keys()) if isinstance(payload, dict) else f"list[{len(payload)}]"
-        r = rows(payload)
-        first = r[0] if r else None
-        fk = list(first.keys()) if isinstance(first, dict) else None
-        print(f"FBDIAG {label}: kind={kind} top={top} rows={len(r)} firstkeys={fk}", file=sys.stderr)
-        if isinstance(first, dict):
-            sample = {k: first[k] for k in list(first)[:14]}
-            print(f"FBDIAG {label} sample={_json.dumps(sample, default=str)[:700]}", file=sys.stderr)
-        return r
-
-    fr, fp = [], []
-    try:
-        fr = _diag("reels/facebook", api("reels/facebook", **{"from": frm, "to": to}))
-    except Exception as exc:
-        print(f"FBDIAG reels/facebook ERROR: {exc}", file=sys.stderr)
-    try:
-        fp = _diag("posts/facebook", api("posts/facebook", **{"from": frm, "to": to}))
-    except Exception as exc:
-        print(f"FBDIAG posts/facebook ERROR: {exc}", file=sys.stderr)
-
-    # probe the timelines endpoint with field IDs and names, to see which it accepts
-    for m in ("FBEV22", "FBEV17", "FBEV21", "videoViews", "video_views", "page_video_views", "followers"):
-        try:
-            tl = api("timelines", metric=m, network="facebook", subject="account",
-                     timezone=TZ_NAME, **{"from": frm, "to": to})
-            print(f"FBDIAG timelines metric={m}: sum={timeline_sum(tl):.0f} series={len(rows(tl))}", file=sys.stderr)
-        except Exception as exc:
-            print(f"FBDIAG timelines metric={m}: {exc}", file=sys.stderr)
-
-    # best-effort attempt: if reels came back with a recognisable view field, populate now
-    try:
-        def fb_num(item, *keys):
-            for k in keys:
-                v = item.get(k) if isinstance(item, dict) else None
-                if v not in (None, ""):
-                    try:
-                        return float(v)
-                    except Exception:
-                        pass
-            return 0.0
-        viewkeys = ("videoViews", "views", "plays", "videoViewsUnique", "blueReelsPlayCount",
-                    "reelViews", "impressions", "reach", "viewCount")
-        fb_views = int(sum(fb_num(r, *viewkeys) for r in fr))
-        if fr and fb_views > 0:
-            fb_followers = None
-            for metric in ("followers", "followers_count", "page_followers"):
+    def fb_num(item, *keys):
+        for k in keys:
+            v = item.get(k) if isinstance(item, dict) else None
+            if v not in (None, ""):
                 try:
-                    _, fb_followers = latest_and_earliest(api(
-                        "timelines", metric=metric, network="facebook", subject="account",
-                        timezone=TZ_NAME, **{"from": frm, "to": f"{today.isoformat()}T23:59:59"}))
-                    if fb_followers and fb_followers > 0:
-                        break
+                    return float(v)
                 except Exception:
-                    fb_followers = None
-            fb.update({
-                "followers": int(fb_followers) if fb_followers else fb.get("followers"),
-                "reel_views": fb_views,
-                "posts_in_window": len(fr),
-                "avg_views_per_post": round(fb_views / len(fr)),
-                "note": "likes and comments only",
-                "window": window,
-                "updated": today.isoformat(),
-            })
-            print(f"Facebook refreshed: {fb.get('followers')} followers, "
-                  f"{len(fr)} reels, {fb_views:,} reel views", file=sys.stderr)
-        else:
-            print("Facebook not refreshed, keeping the last good figures "
-                  "(see FBDIAG lines for the real shape)", file=sys.stderr)
+                    pass
+        return 0.0
+
+    try:
+        fr = rows(api("reels/facebook", **{"from": frm, "to": to}))
+        fb_views = int(sum(fb_num(r, "blueReelsPlayCount", "videoViews", "views") for r in fr))
+        if not fr or fb_views <= 0:
+            raise RuntimeError("no Facebook reel views returned for the window")
+
+        # --- followers: probe candidate endpoints (timelines does not serve Facebook) ---
+        def followers_from(payload):
+            try:
+                _, last = latest_and_earliest(payload)
+                if last and last > 0:
+                    return last
+            except Exception:
+                pass
+            items = rows(payload) + ([payload] if isinstance(payload, dict) else [])
+            for d in items:
+                if isinstance(d, dict):
+                    for k in ("followers", "fbFollowers", "fans", "pageFollowers",
+                              "followersCount", "page_followers"):
+                        v = d.get(k)
+                        if isinstance(v, (int, float)) and v > 0:
+                            return float(v)
+            return None
+
+        fb_followers = None
+        probes = [
+            ("timelines", {"metrics": "FBEV17", "network": "facebook", "subject": "account",
+                           "timezone": TZ_NAME, "from": frm, "to": to}),
+            ("evolution/facebook", {"from": frm, "to": to}),
+            ("info/facebook", {"from": frm, "to": to}),
+            ("info/facebook", {}),
+            ("community/facebook", {"from": frm, "to": to}),
+            ("pages/facebook", {"from": frm, "to": to}),
+        ]
+        for pth, params in probes:
+            try:
+                payload = api(pth, **params)
+                top = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
+                print(f"FBDIAG followers {pth} {sorted(params)}: top={top}", file=sys.stderr)
+                fb_followers = followers_from(payload)
+                if fb_followers:
+                    print(f"FBDIAG followers FOUND via {pth}: {int(fb_followers)}", file=sys.stderr)
+                    break
+            except Exception as exc:
+                print(f"FBDIAG followers {pth}: {exc}", file=sys.stderr)
+
+        fb.update({
+            "followers": int(fb_followers) if fb_followers else fb.get("followers"),
+            "reel_views": fb_views,
+            "posts_in_window": len(fr),
+            "avg_views_per_post": round(fb_views / len(fr)),
+            "note": "likes and comments only",
+            "window": window,
+            "updated": today.isoformat(),
+        })
+        print(f"Facebook refreshed: followers={fb.get('followers')}, "
+              f"{len(fr)} reels, {fb_views:,} reel views", file=sys.stderr)
     except Exception as exc:
         print(f"Facebook not refreshed, keeping the last good figures: {exc}", file=sys.stderr)
 
