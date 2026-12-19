@@ -287,46 +287,37 @@ def main(path=PATH):
         if not fr or fb_views <= 0:
             raise RuntimeError("no Facebook reel views returned for the window")
 
-        #  Followers probe: sweep the aggregation and timelines endpoints with the
-        #  likely metric names and log each result, so the working combo is found in
-        #  one run. Self-validating: only accept a value in a sane follower range.
-        def fb_val(payload):
-            try:
-                _, last = latest_and_earliest(payload)
-                if last and last > 0:
-                    return float(last)
-            except Exception:
-                pass
-            if isinstance(payload, (int, float)) and payload > 0:
-                return float(payload)
-            if isinstance(payload, dict):
-                for v in payload.values():
+        #  Followers via the older v1 endpoint /api/stats/timeline/{metric}, which the
+        #  v2 API replaced and which sometimes serves what v2 won't. It takes a provider
+        #  and its own metric vocabulary; probe the likely names and take the last value.
+        def v1_last(payload):
+            seq = payload.get("data") if isinstance(payload, dict) else payload
+            if not isinstance(seq, list) or not seq:
+                return None
+            best = None
+            for row in seq:
+                cells = row if isinstance(row, list) else [row]
+                for cell in cells:
                     try:
-                        f = float(v)
-                        if f > 0:
-                            return f
-                    except Exception:
+                        best = float(cell)  # timeline is chronological, so last numeric wins
+                    except (TypeError, ValueError):
                         pass
-            return None
+            return best
 
         fb_followers = None
-        cand_metrics = ["fbFollowers", "followers", "Followers", "fans",
-                        "pageFollowers", "followers_count", "community"]
-        to_now = f"{today.isoformat()}T23:59:59"
-        for ep in ("aggregation", "timelines"):
-            for mname in cand_metrics:
-                try:
-                    payload = api(ep, network="facebook", metric=mname, subject="account",
-                                  timezone=TZ_NAME, **{"from": frm, "to": to_now})
-                    v = fb_val(payload)
-                    print(f"FBTRY {ep}/{mname}: {('val=' + str(int(v))) if v else 'ok-no-value'}", file=sys.stderr)
-                    if v and 1000 <= v <= 5_000_000:
-                        fb_followers = int(v)
-                        break
-                except Exception as exc:
-                    print(f"FBTRY {ep}/{mname}: {str(exc)[:50]}", file=sys.stderr)
-            if fb_followers:
-                break
+        d1, d2 = start.strftime("%Y%m%d"), today.strftime("%Y%m%d")
+        for mname in ["Community", "community", "Followers", "followers",
+                      "fans", "pageFollowers", "communityDaily"]:
+            try:
+                payload = api_root(f"stats/timeline/{mname}", provider="facebook",
+                                   start=d1, end=d2, timezone=TZ_NAME)
+                v = v1_last(payload)
+                print(f"FBV1 {mname}: {('val=' + str(int(v))) if v else 'ok-no-value'}", file=sys.stderr)
+                if v and 1000 <= v <= 5_000_000:
+                    fb_followers = int(v)
+                    break
+            except Exception as exc:
+                print(f"FBV1 {mname}: {str(exc)[:50]}", file=sys.stderr)
 
         fb.update({
             "followers": fb_followers if fb_followers else fb.get("followers"),
