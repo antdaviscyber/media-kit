@@ -306,18 +306,36 @@ def main(path=PATH):
 
         fb_followers = None
         d1, d2 = start.strftime("%Y%m%d"), today.strftime("%Y%m%d")
-        for mname in ["Community", "community", "Followers", "followers",
-                      "fans", "pageFollowers", "communityDaily"]:
+
+        # (a) Metricool support's suggested endpoint, with its raw body logged.
+        for mp in ("Followers", "followers"):
             try:
-                payload = api_root(f"stats/timeline/{mname}", provider="facebook",
-                                   start=d1, end=d2, timezone=TZ_NAME)
-                v = v1_last(payload)
-                print(f"FBV1 {mname}: {('val=' + str(int(v))) if v else 'ok-no-value'}", file=sys.stderr)
+                payload = api_root("v2/metrics/facebook", metrics=mp)
+                print(f"FBSUP metrics={mp}: {json.dumps(payload, default=str)[:250]}", file=sys.stderr)
+                val = payload.get("Followers") or payload.get("followers") if isinstance(payload, dict) else None
+                v = float(val) if val not in (None, "") else v1_last(payload)
                 if v and 1000 <= v <= 5_000_000:
                     fb_followers = int(v)
                     break
             except Exception as exc:
-                print(f"FBV1 {mname}: {str(exc)[:50]}", file=sys.stderr)
+                print(f"FBSUP metrics={mp}: {str(exc)[:80]}", file=sys.stderr)
+
+        # (b) The v1 timeline endpoint returned 200 for Facebook. Log the raw body to
+        #     see its real shape, with an Instagram control to prove the metric name works.
+        if not fb_followers:
+            for prov, mname in [("instagram", "Followers"), ("facebook", "Followers"),
+                                ("facebook", "Community"), ("facebook", "fans")]:
+                try:
+                    payload = api_root(f"stats/timeline/{mname}", provider=prov,
+                                       start=d1, end=d2, timezone=TZ_NAME)
+                    print(f"FBV1RAW {prov}/{mname}: {json.dumps(payload, default=str)[:260]}", file=sys.stderr)
+                    if prov == "facebook":
+                        v = v1_last(payload)
+                        if v and 1000 <= v <= 5_000_000:
+                            fb_followers = int(v)
+                            break
+                except Exception as exc:
+                    print(f"FBV1 {prov}/{mname}: {str(exc)[:60]}", file=sys.stderr)
 
         fb.update({
             "followers": fb_followers if fb_followers else fb.get("followers"),
