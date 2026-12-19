@@ -291,12 +291,16 @@ def main(path=PATH):
         try:
             fmap = api_root(f"explore/followers/{BLOG_ID}")
             if isinstance(fmap, dict):
-                for key, val in fmap.items():
-                    if "face" in key.lower() and isinstance(val, (int, float)) and val > 0:
-                        fb_followers = int(val)
-                        break
-                if fb_followers is None:
-                    print(f"Facebook followers: no facebook key in {list(fmap)}", file=sys.stderr)
+                raw = next((v for k, v in fmap.items() if "facebook" in k.lower()), None)
+                if isinstance(raw, dict):  # just in case the value is wrapped
+                    raw = (raw.get("value") or raw.get("followers")
+                           or next((v for v in raw.values() if isinstance(v, (int, float, str))), None))
+                try:
+                    n = int(float(raw))
+                    if n > 0:
+                        fb_followers = n
+                except (TypeError, ValueError):
+                    print(f"Facebook followers: unexpected value {raw!r} in {list(fmap)}", file=sys.stderr)
         except Exception as exc:
             print(f"Facebook followers lookup failed, keeping last good: {exc}", file=sys.stderr)
 
