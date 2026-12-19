@@ -13,8 +13,8 @@ Everything is calculated from Metricool (window = the 60 days ending yesterday, 
   TikTok:    followers, views, posts published, average views per post,
              engagement rate, likes, comments, shares, net new followers,
              top five videos.
-  Facebook:  reel views and reels published (from reels/facebook), average views
-             per reel, and page followers. Optional and non-blocking.
+  Facebook:  reel views and reels published (reels/facebook), average views per
+             reel, and page followers (explore/followers). Optional, non-blocking.
   LinkedIn:  followers (personal profile). Optional: if Metricool does not return it,
              the last good figure is kept and the rest of the refresh carries on.
   Growth:    the Instagram growth chart and the "+36K" headline.
@@ -70,6 +70,24 @@ def api(path, **params):
         raise RuntimeError("METRICOOL_TOKEN is not set")
     query = {"userId": USER_ID, "blogId": BLOG_ID, **params}
     url = f"{BASE}/{path}?{urllib.parse.urlencode(query)}"
+    req = urllib.request.Request(url, headers={
+        "X-Mc-Auth": TOKEN,
+        "Accept": "application/json",
+        "User-Agent": "media-kit-metrics/1.0",
+    })
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+ROOT = "https://app.metricool.com/api"
+
+
+def api_root(path, **params):
+    """GET an endpoint under the plain /api base (not /api/v2/analytics)."""
+    if not TOKEN:
+        raise RuntimeError("METRICOOL_TOKEN is not set")
+    query = {"userId": USER_ID, "blogId": BLOG_ID, **params}
+    url = f"{ROOT}/{path}?{urllib.parse.urlencode(query)}"
     req = urllib.request.Request(url, headers={
         "X-Mc-Auth": TOKEN,
         "Accept": "application/json",
@@ -247,10 +265,10 @@ def main(path=PATH):
             views_of=lambda v: float(v.get("viewCount") or 0)),
     })
 
-    # ---- Facebook ----
-    #  Reels: confirmed working on reels/facebook; views = blueReelsPlayCount (Meta's name).
-    #  Followers: timelines rejects Facebook, so probe the likely account endpoints and
-    #  keep the last good figure if none answers. Non-blocking throughout.
+    # ---- Facebook (optional, non-blocking) ----
+    #  Reels come from reels/facebook; views are blueReelsPlayCount (Meta's field name).
+    #  Followers come from /api/explore/followers/{blogId}, a per-network follower map,
+    #  because Facebook has no account-level timeline like Instagram and TikTok do.
     fb = data.setdefault("facebook", {})
 
     def fb_num(item, *keys):
@@ -269,48 +287,21 @@ def main(path=PATH):
         if not fr or fb_views <= 0:
             raise RuntimeError("no Facebook reel views returned for the window")
 
-        # --- followers: probe candidate endpoints (timelines does not serve Facebook) ---
-        def followers_from(payload):
-            try:
-                _, last = latest_and_earliest(payload)
-                if last and last > 0:
-                    return last
-            except Exception:
-                pass
-            items = rows(payload) + ([payload] if isinstance(payload, dict) else [])
-            for d in items:
-                if isinstance(d, dict):
-                    for k in ("followers", "fbFollowers", "fans", "pageFollowers",
-                              "followersCount", "page_followers"):
-                        v = d.get(k)
-                        if isinstance(v, (int, float)) and v > 0:
-                            return float(v)
-            return None
-
         fb_followers = None
-        probes = [
-            ("timelines", {"metrics": "FBEV17", "network": "facebook", "subject": "account",
-                           "timezone": TZ_NAME, "from": frm, "to": to}),
-            ("evolution/facebook", {"from": frm, "to": to}),
-            ("info/facebook", {"from": frm, "to": to}),
-            ("info/facebook", {}),
-            ("community/facebook", {"from": frm, "to": to}),
-            ("pages/facebook", {"from": frm, "to": to}),
-        ]
-        for pth, params in probes:
-            try:
-                payload = api(pth, **params)
-                top = list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__
-                print(f"FBDIAG followers {pth} {sorted(params)}: top={top}", file=sys.stderr)
-                fb_followers = followers_from(payload)
-                if fb_followers:
-                    print(f"FBDIAG followers FOUND via {pth}: {int(fb_followers)}", file=sys.stderr)
-                    break
-            except Exception as exc:
-                print(f"FBDIAG followers {pth}: {exc}", file=sys.stderr)
+        try:
+            fmap = api_root(f"explore/followers/{BLOG_ID}")
+            if isinstance(fmap, dict):
+                for key, val in fmap.items():
+                    if "face" in key.lower() and isinstance(val, (int, float)) and val > 0:
+                        fb_followers = int(val)
+                        break
+                if fb_followers is None:
+                    print(f"Facebook followers: no facebook key in {list(fmap)}", file=sys.stderr)
+        except Exception as exc:
+            print(f"Facebook followers lookup failed, keeping last good: {exc}", file=sys.stderr)
 
         fb.update({
-            "followers": int(fb_followers) if fb_followers else fb.get("followers"),
+            "followers": fb_followers if fb_followers else fb.get("followers"),
             "reel_views": fb_views,
             "posts_in_window": len(fr),
             "avg_views_per_post": round(fb_views / len(fr)),
