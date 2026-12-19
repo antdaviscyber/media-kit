@@ -290,9 +290,10 @@ def main(path=PATH):
         fb_followers = None
         try:
             fmap = api_root(f"explore/followers/{BLOG_ID}")
+            print(f"FBMAP {json.dumps(fmap, default=str)[:500]}", file=sys.stderr)
             if isinstance(fmap, dict):
                 raw = next((v for k, v in fmap.items() if "facebook" in k.lower()), None)
-                if isinstance(raw, dict):  # just in case the value is wrapped
+                if isinstance(raw, dict):
                     raw = (raw.get("value") or raw.get("followers")
                            or next((v for v in raw.values() if isinstance(v, (int, float, str))), None))
                 try:
@@ -300,7 +301,7 @@ def main(path=PATH):
                     if n > 0:
                         fb_followers = n
                 except (TypeError, ValueError):
-                    print(f"Facebook followers: unexpected value {raw!r} in {list(fmap)}", file=sys.stderr)
+                    pass
         except Exception as exc:
             print(f"Facebook followers lookup failed, keeping last good: {exc}", file=sys.stderr)
 
