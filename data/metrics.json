@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "21 December 2026, 12:52 UK time",
-  "updated_iso": "2026-12-21T12:52+00:00",
+  "updated_label": "21 December 2026, 13:00 UK time",
+  "updated_iso": "2026-12-21T13:00+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -234,9 +234,9 @@
   },
   "facebook": {
     "followers": null,
-    "reel_views": 2614056,
+    "reel_views": 2616288,
     "posts_in_window": 93,
-    "avg_views_per_post": 28108,
+    "avg_views_per_post": 28132,
     "note": "likes and comments only",
     "window": {
       "start": "2026-10-22",
