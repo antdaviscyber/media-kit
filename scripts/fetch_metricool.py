@@ -287,35 +287,27 @@ def main(path=PATH):
         if not fr or fb_views <= 0:
             raise RuntimeError("no Facebook reel views returned for the window")
 
-        #  Facebook followers, built exactly from Metricool support's example:
-        #    GET https://app.metricool.com/api/v2/metrics/facebook
-        #    header X-Mc-Auth: <token>;  query: userId, blogId, metrics=Followers
-        #  This is their snippet implemented verbatim. The HTTP status and body are
-        #  logged in full so there is a definitive record of what it returns.
+        #  Facebook followers via the v2 timelines endpoint with Facebook's own metric
+        #  name "fbFollowers" (per Metricool support, escalated to engineering):
+        #    GET /api/v2/analytics/timelines?network=facebook&metric=fbFollowers&subject=account
+        #  The response is a daily timeline; take the most recent value as the total.
+        #  Non-blocking, and the HTTP result is logged so there is a clear record.
         fb_followers = None
         try:
-            fb_url = ("https://app.metricool.com/api/v2/metrics/facebook?"
-                      + urllib.parse.urlencode({"userId": USER_ID, "blogId": BLOG_ID,
-                                                "metrics": "Followers"}))
-            fb_req = urllib.request.Request(fb_url, headers={
-                "X-Mc-Auth": TOKEN,
-                "Accept": "application/json",
-                "User-Agent": "media-kit-metrics/1.0",
-            })
-            with urllib.request.urlopen(fb_req, timeout=60) as resp:
-                fb_raw = resp.read().decode("utf-8", "replace")
-            print(f"FBSUPPORT HTTP {resp.status} body={fb_raw[:400]}", file=sys.stderr)
-            fb_payload = json.loads(fb_raw)
-            fb_val = None
-            if isinstance(fb_payload, dict):
-                fb_val = fb_payload.get("Followers") or fb_payload.get("followers")
-            if fb_val not in (None, "") and float(fb_val) > 0:
-                fb_followers = int(float(fb_val))
+            payload = api("timelines", network="facebook", metric="fbFollowers",
+                          subject="account", timezone=TZ_NAME,
+                          **{"from": frm, "to": to})
+            _, last = latest_and_earliest(payload)
+            if last and last > 0:
+                fb_followers = int(last)
+            print(f"FBFOLLOWERS fbFollowers -> "
+                  f"{('val=' + str(fb_followers)) if fb_followers else 'no value'}; "
+                  f"raw={json.dumps(payload, default=str)[:200]}", file=sys.stderr)
         except urllib.error.HTTPError as exc:
-            print(f"FBSUPPORT HTTP {exc.code} from /api/v2/metrics/facebook "
-                  f"(Metricool support's endpoint)", file=sys.stderr)
+            print(f"FBFOLLOWERS fbFollowers -> HTTP {exc.code} "
+                  f"(timelines network=facebook metric=fbFollowers)", file=sys.stderr)
         except Exception as exc:
-            print(f"FBSUPPORT error from /api/v2/metrics/facebook: {str(exc)[:120]}", file=sys.stderr)
+            print(f"FBFOLLOWERS fbFollowers failed, keeping last good: {str(exc)[:120]}", file=sys.stderr)
 
         fb.update({
             "followers": fb_followers if fb_followers else fb.get("followers"),
