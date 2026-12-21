@@ -287,20 +287,21 @@ def main(path=PATH):
         if not fr or fb_views <= 0:
             raise RuntimeError("no Facebook reel views returned for the window")
 
-        #  Facebook followers via the v2 timelines endpoint with Facebook's own metric
-        #  name "fbFollowers" (per Metricool support, escalated to engineering):
-        #    GET /api/v2/analytics/timelines?network=facebook&metric=fbFollowers&subject=account
+        #  Facebook followers via the v2 timelines endpoint. Facebook's follower metric
+        #  is "pageFollows" (confirmed by the server's own valid-metric list; Instagram
+        #  uses "followers", Facebook uses "pageFollows"):
+        #    GET /api/v2/analytics/timelines?network=facebook&metric=pageFollows&subject=account
         #  The response is a daily timeline; take the most recent value as the total.
         #  Non-blocking, and the HTTP result is logged so there is a clear record.
         fb_followers = None
         try:
-            payload = api("timelines", network="facebook", metric="fbFollowers",
+            payload = api("timelines", network="facebook", metric="pageFollows",
                           subject="account", timezone=TZ_NAME,
                           **{"from": frm, "to": to})
             _, last = latest_and_earliest(payload)
             if last and last > 0:
                 fb_followers = int(last)
-            print(f"FBFOLLOWERS fbFollowers -> "
+            print(f"FBFOLLOWERS pageFollows -> "
                   f"{('val=' + str(fb_followers)) if fb_followers else 'no value'}; "
                   f"raw={json.dumps(payload, default=str)[:200]}", file=sys.stderr)
         except urllib.error.HTTPError as exc:
@@ -308,11 +309,11 @@ def main(path=PATH):
                 err_body = exc.read().decode("utf-8", "replace")
             except Exception:
                 err_body = "(could not read response body)"
-            print(f"FBFOLLOWERS fbFollowers -> HTTP {exc.code} "
-                  f"(timelines network=facebook metric=fbFollowers); body={err_body[:800]}",
+            print(f"FBFOLLOWERS pageFollows -> HTTP {exc.code} "
+                  f"(timelines network=facebook metric=pageFollows); body={err_body[:800]}",
                   file=sys.stderr)
         except Exception as exc:
-            print(f"FBFOLLOWERS fbFollowers failed, keeping last good: {str(exc)[:120]}", file=sys.stderr)
+            print(f"FBFOLLOWERS pageFollows failed, keeping last good: {str(exc)[:120]}", file=sys.stderr)
 
         fb.update({
             "followers": fb_followers if fb_followers else fb.get("followers"),
