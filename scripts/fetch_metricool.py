@@ -304,8 +304,13 @@ def main(path=PATH):
                   f"{('val=' + str(fb_followers)) if fb_followers else 'no value'}; "
                   f"raw={json.dumps(payload, default=str)[:200]}", file=sys.stderr)
         except urllib.error.HTTPError as exc:
+            try:
+                err_body = exc.read().decode("utf-8", "replace")
+            except Exception:
+                err_body = "(could not read response body)"
             print(f"FBFOLLOWERS fbFollowers -> HTTP {exc.code} "
-                  f"(timelines network=facebook metric=fbFollowers)", file=sys.stderr)
+                  f"(timelines network=facebook metric=fbFollowers); body={err_body[:800]}",
+                  file=sys.stderr)
         except Exception as exc:
             print(f"FBFOLLOWERS fbFollowers failed, keeping last good: {str(exc)[:120]}", file=sys.stderr)
 
