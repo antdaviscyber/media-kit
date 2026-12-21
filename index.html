@@ -151,7 +151,7 @@ main,footer{position:relative;z-index:1}
 .plat.ig{background:var(--yellow);color:var(--black)}
 .plat.tt{background:var(--white);border-color:var(--white);color:var(--black)}
 .pgrid{margin-top:44px;border-top:1px solid var(--line)}
-.ph-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.ph-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:22px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
 .ph-row.head{padding:18px 0}
 .ph-row .lab b{display:block;font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.02em;color:var(--white);line-height:1.05}
 .ph-row .lab>span{display:block;margin-top:8px;font-size:16px;color:#d9d9d9;line-height:1.5;max-width:34ch}
@@ -167,6 +167,7 @@ main,footer{position:relative;z-index:1}
   .ph-row .cell:nth-child(3)::before{content:"TikTok";}
   .ph-row .cell::before{display:inline-block;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--black);background:var(--yellow);padding:3px 8px;margin-bottom:8px}
   .ph-row .cell:nth-child(3)::before{background:var(--white)}
+  .ph-row .cell:nth-child(4)::before{content:"Facebook";background:transparent;border:1.5px solid var(--yellow);color:var(--yellow)}
 }
 
 /* lightbox */
@@ -202,7 +203,8 @@ main,footer{position:relative;z-index:1}
 .fol{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:36px}
 .fol-main b{display:block;font-family:var(--display);color:var(--yellow);font-size:clamp(84px,13vw,160px);line-height:.85}
 .fol-main span{display:block;margin-top:12px;font-size:clamp(18px,2vw,22px);color:#e6e6e6}
-.fol-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-left:1px solid rgba(255,255,255,.15);padding-left:32px}
+.fol-split.fourup{grid-template-columns:repeat(4,1fr);gap:14px}
+.fol-split{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-left:1px solid rgba(255,255,255,.15);padding-left:32px}
 .fol-split b{display:block;font-family:var(--display);color:#fff;font-size:clamp(32px,4.4vw,56px);line-height:1}
 .fol-split span{display:block;margin-top:6px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a}
 .fol.views{margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15)}
@@ -249,6 +251,12 @@ main,footer{position:relative;z-index:1}
 
 /* generic layouts */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:820px){.three{grid-template-columns:1fr;gap:28px}}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+@media (max-width:900px){.four{grid-template-columns:1fr 1fr;gap:28px}}
+@media (max-width:560px){.four{grid-template-columns:1fr}}
+.plat.yt{background:transparent;border-color:var(--white);color:var(--white)}
 .two.tight{align-items:start}
 .lede{font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:64ch}
 .lines p{font-size:19px;max-width:60ch}
@@ -449,17 +457,20 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
   <div class="wrap">
     <h2 class="rv">A big audience, growing fast.</h2>
     <div class="fol rv" id="fol" hidden>
-      <div class="fol-main"><b id="fol-total"></b><span>followers across Instagram and TikTok</span></div>
+      <div class="fol-main"><b id="fol-total"></b><span>followers across Instagram, TikTok and Facebook</span></div>
       <div class="fol-split">
         <div><b id="fol-ig"></b><span>Instagram</span></div>
         <div><b id="fol-tt"></b><span>TikTok</span></div>
+        <div><b id="fol-fb"></b><span>Facebook</span></div>
       </div>
     </div>
     <div class="fol views rv" id="views" hidden>
-      <div class="fol-main"><b id="views-total"></b><span>views across Instagram and TikTok in the last 60 days</span></div>
-      <div class="fol-split">
+      <div class="fol-main"><b id="views-total"></b><span>views across Instagram, TikTok, Facebook and YouTube in the last 60 days</span></div>
+      <div class="fol-split fourup">
         <div><b id="views-ig"></b><span>Instagram</span></div>
         <div><b id="views-tt"></b><span>TikTok</span></div>
+        <div><b id="views-fb"></b><span>Facebook</span></div>
+        <div><b id="views-yt"></b><span>YouTube</span></div>
       </div>
     </div>
     <h3 class="rv fol-next">And it keeps growing</h3>
@@ -513,27 +524,30 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
   <div class="wrap">
     <h2 class="rv">The numbers, without the spin.</h2>
     <p class="lede rv" style="margin-top:22px;max-width:64ch">All of this comes from the last 60 days, <span data-key="period"></span>. It updates itself, so what you see is what you get. Every figure counts the reels and videos I published in that window.</p>
-    <div class="stamp wide rv"><span class="dot"></span><div><small>Numbers last updated</small><b data-key="updated_label"></b><em class="ago"></em><em>Pulled straight from Instagram and TikTok through Metricool, refreshed automatically every few hours. Nothing here is typed in by hand.</em></div></div>
+    <div class="stamp wide rv"><span class="dot"></span><div><small>Numbers last updated</small><b data-key="updated_label"></b><em class="ago"></em><em>Pulled straight from Instagram, TikTok and Facebook through Metricool, refreshed automatically every few hours. Nothing here is typed in by hand.</em></div></div>
 
     <div class="pgrid rv">
-      <div class="ph-row head"><div></div><div class="plat ig">Instagram</div><div class="plat tt">TikTok</div></div>
+      <div class="ph-row head"><div></div><div class="plat ig">Instagram</div><div class="plat tt">TikTok</div><div class="plat fb">Facebook</div></div>
 
       <div class="ph-row rv-stagger">
         <div class="lab"><b>Average views per post</b><span>This is what a typical video does, rather than my best week ever.</span></div>
         <div class="cell"><b data-count data-key="instagram.avg_views_per_post" data-fmt="k"></b><span><span data-key="instagram.reel_views" data-fmt="m"></span> views across <span data-key="instagram.posts_in_window"></span> reels</span></div>
         <div class="cell"><b data-count data-key="tiktok.avg_views_per_post" data-fmt="k"></b><span><span data-key="tiktok.views" data-fmt="m"></span> views across <span data-key="tiktok.posts_in_window"></span> posts</span></div>
+        <div class="cell"><b data-count data-key="facebook.avg_views_per_post" data-fmt="k"></b><span><span data-key="facebook.reel_views" data-fmt="m"></span> views across <span data-key="facebook.posts_in_window"></span> reels</span></div>
       </div>
 
       <div class="ph-row rv-stagger">
         <div class="lab"><b>Engagement rate</b><span>Likes, comments, saves and shares, divided by the number of people each reel reached.</span></div>
         <div class="cell"><b data-count data-key="instagram.engagement_rate" data-suffix="%"></b><span>of the people a reel reaches do something with it. A typical reel reaches <span data-key="instagram.avg_reach_per_post" data-fmt="k"></span> people</span></div>
         <div class="cell"><b data-count data-key="tiktok.engagement_rate" data-suffix="%"></b><span>of views end in a like, comment or share. TikTok doesn't count saves</span></div>
+        <div class="cell dim"><b style="font-size:clamp(30px,3.2vw,44px)">n/a</b><span>Facebook reports likes and comments only, so it isn't comparable</span></div>
       </div>
 
                         <div class="ph-row rv-stagger">
         <div class="lab"><b>Followers</b><span></span></div>
         <div class="cell dim"><b data-key="instagram.followers"></b><span>followers</span></div>
         <div class="cell dim"><b data-key="tiktok.followers"></b><span>followers</span></div>
+        <div class="cell dim"><b data-key="facebook.followers"></b><span>followers</span></div>
       </div>
     </div>
 
@@ -634,7 +648,7 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
   <div class="wrap">
     <h2 class="rv">Every number in one place.</h2>
     <p class="lede rv" style="margin-top:22px;max-width:64ch">Shares, saves, new audience and everything else, laid out platform by platform so you can compare them properly.</p>
-    <div class="two tight rv" style="margin-top:36px;align-items:start">
+    <div class="four rv" style="margin-top:36px">
       <div>
         <div class="plat ig" style="margin-bottom:14px">Instagram</div>
         <table class="statbl" id="tbl-ig"></table>
@@ -642,6 +656,14 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
       <div>
         <div class="plat tt" style="margin-bottom:14px">TikTok</div>
         <table class="statbl" id="tbl-tt"></table>
+      </div>
+      <div>
+        <div class="plat fb" style="margin-bottom:14px">Facebook</div>
+        <table class="statbl" id="tbl-fb"></table>
+      </div>
+      <div>
+        <div class="plat yt" style="margin-bottom:14px">YouTube</div>
+        <table class="statbl" id="tbl-yt"></table>
       </div>
     </div>
   </div>
@@ -692,7 +714,7 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
     <span class="handle">@antdaviscyber</span>
-    <span>Numbers from Instagram, TikTok, Metricool and Podstatus. Numbers updated on <span data-key="updated_label"></span>.</span>
+    <span>Numbers from Instagram, TikTok, Facebook, YouTube, Metricool and Podstatus. Numbers updated on <span data-key="updated_label"></span>.</span>
   </div>
 </footer>
 
@@ -741,6 +763,16 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
     {hd:'Engagement'},['Engagement rate',pct(tk.engagement_rate),'likes + comments + shares, over views'],['Likes',fmt(tk.likes,'k')],['Comments',fmt(tk.comments,'k')],['Shares',fmt(tk.shares,'k')],['Saves','n/a','TikTok doesn\'t report saves'],
     {hd:'Audience'},['Followers',tk.followers.toLocaleString()],['Net new followers, 60 days','+'+fmt(tk.net_new_followers,'k')]
   ]);
+  if(d.facebook){ const fb=d.facebook, el=document.getElementById('tbl-fb'); if(el) el.innerHTML=rows([
+    {hd:'Window'},['Dates',fb.window.label],['Reels published',fb.posts_in_window],
+    {hd:'Reach'},['Reel views',fmt(fb.reel_views,'m')],['Average views per reel',fmt(fb.avg_views_per_post,'k')],
+    {hd:'Engagement'},['Rate','n/a','Facebook reports likes and comments only'],
+    {hd:'Audience'},['Followers',fb.followers.toLocaleString()]
+  ]); }
+  if(d.youtube){ const yt=d.youtube, el=document.getElementById('tbl-yt'); if(el) el.innerHTML=rows([
+    {hd:'Window'},['Dates',yt.window.label],['Videos published',yt.videos_in_window],
+    {hd:'Reach'},['Views',fmt(yt.views,'k')]
+  ]); }
 
     if(d.clients){
       fill('client-list', d.clients.companies||[], x=>`<li>${x}</li>`);
@@ -768,22 +800,25 @@ footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid rgb
 
     // follower totals, opening the section
     (function(){
-      const ig=d.instagram&&d.instagram.followers, tt=d.tiktok&&d.tiktok.followers, box=document.getElementById('fol');
+      const ig=d.instagram&&d.instagram.followers, tt=d.tiktok&&d.tiktok.followers, fb=d.facebook&&d.facebook.followers, box=document.getElementById('fol');
       if(!ig||!tt||!box) return;
-      document.getElementById('fol-total').textContent=((ig+tt)/1000).toFixed(1).replace(/\.0$/,'')+'K';
+      document.getElementById('fol-total').textContent=((ig+tt+(fb||0))/1000).toFixed(1).replace(/\.0$/,'')+'K';
       document.getElementById('fol-ig').textContent=ig.toLocaleString('en-GB');
       document.getElementById('fol-tt').textContent=tt.toLocaleString('en-GB');
+      if(fb) document.getElementById('fol-fb').textContent=fb.toLocaleString('en-GB');
       box.hidden=false;
     })();
 
     // combined views across both platforms, added up here so it tracks the refresh
     (function(){
-      const igv=d.instagram&&d.instagram.reel_views, ttv=d.tiktok&&d.tiktok.views, box=document.getElementById('views');
+      const igv=d.instagram&&d.instagram.reel_views, ttv=d.tiktok&&d.tiktok.views, fbv=d.facebook&&d.facebook.reel_views, ytv=d.youtube&&d.youtube.views, box=document.getElementById('views');
       if(!igv||!ttv||!box) return;
       const m=v=>(v/1e6).toFixed(1)+'M';
-      document.getElementById('views-total').textContent=m(igv+ttv);
+      document.getElementById('views-total').textContent=m(igv+ttv+(fbv||0)+(ytv||0));
       document.getElementById('views-ig').textContent=m(igv);
       document.getElementById('views-tt').textContent=m(ttv);
+      if(fbv) document.getElementById('views-fb').textContent=m(fbv);
+      if(ytv) document.getElementById('views-yt').textContent=m(ytv);
       box.hidden=false;
     })();
 
