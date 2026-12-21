@@ -120,6 +120,20 @@ def latest_and_earliest(timeline):
     return pts[0][1], pts[-1][1]
 
 
+def timeline_sum(payload):
+    """Sum every daily value in a v2 timelines response (for SUM metrics)."""
+    total = 0.0
+    data = payload.get("data") if isinstance(payload, dict) else payload
+    if isinstance(data, list):
+        for series in data:
+            for pt in (series.get("values") or []):
+                try:
+                    total += float(pt.get("value") or 0)
+                except (TypeError, ValueError):
+                    pass
+    return total
+
+
 def clean_caption(text):
     text = re.sub(r"[#@]\w+", "", text or "")
     return re.sub(r"\s+", " ", text).strip()
@@ -328,6 +342,31 @@ def main(path=PATH):
               f"{len(fr)} reels, {fb_views:,} reel views", file=sys.stderr)
     except Exception as exc:
         print(f"Facebook not refreshed, keeping the last good figures: {exc}", file=sys.stderr)
+
+    # ---- YouTube (views only for now; no subscriber count). Same v2 timelines
+    #  endpoint the dashboard uses: metric=views (channel views) summed over the
+    #  window, and metric=count/subject=posts for videos published. Non-blocking. ----
+    yt = data.setdefault("youtube", {})
+    try:
+        yt_views = timeline_sum(api("timelines", network="youtube", metric="views",
+                                    subject="account", timezone=TZ_NAME,
+                                    **{"from": frm, "to": to}))
+        yt_vids = timeline_sum(api("timelines", network="youtube", metric="count",
+                                   subject="posts", timezone=TZ_NAME,
+                                   **{"from": frm, "to": to}))
+        if yt_views and yt_views > 0:
+            yt.update({
+                "views": int(round(yt_views)),
+                "videos_in_window": int(round(yt_vids)) if yt_vids else yt.get("videos_in_window"),
+                "window": window,
+                "updated": today.isoformat(),
+            })
+            print(f"YouTube refreshed: {int(round(yt_views)):,} views, "
+                  f"{int(round(yt_vids or 0))} videos", file=sys.stderr)
+        else:
+            print("YouTube not refreshed (no views), keeping last good figures", file=sys.stderr)
+    except Exception as exc:
+        print(f"YouTube not refreshed, keeping last good figures: {str(exc)[:120]}", file=sys.stderr)
 
     # ---- LinkedIn (optional, never blocks the Instagram and TikTok refresh) ----
     li = data.setdefault("linkedin", {})
