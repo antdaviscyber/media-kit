@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-21",
-  "period": "22 October to 20 December 2026",
+  "updated": "2026-12-22",
+  "period": "23 October to 21 December 2026",
   "instagram": {
     "followers": 120019,
-    "reel_views": 5570095,
-    "shares": 98085,
-    "saves": 55325,
+    "reel_views": 5543240,
+    "shares": 97959,
+    "saves": 55079,
     "engagement_rate": 7.8,
     "top_videos": [
       {
@@ -40,21 +40,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-22",
-      "end": "2026-12-20",
+      "start": "2026-10-23",
+      "end": "2026-12-21",
       "days": 60,
-      "label": "22 October to 20 December 2026"
+      "label": "23 October to 21 December 2026"
     },
-    "posts_in_window": 126,
-    "likes": 166438,
-    "comments": 7133,
-    "avg_views_per_post": 44207,
+    "posts_in_window": 124,
+    "likes": 165805,
+    "comments": 7121,
+    "avg_views_per_post": 44704,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 33357
+    "avg_reach_per_post": 33728
   },
   "tiktok": {
-    "views": 4293598,
-    "shares": 32954,
+    "views": 4281445,
+    "shares": 32941,
     "followers": 36317,
     "top_videos": [
       {
@@ -89,21 +89,21 @@
       }
     ],
     "window": {
-      "start": "2026-10-22",
-      "end": "2026-12-20",
+      "start": "2026-10-23",
+      "end": "2026-12-21",
       "days": 60,
-      "label": "22 October to 20 December 2026"
+      "label": "23 October to 21 December 2026"
     },
-    "likes": 142826,
-    "comments": 8476,
+    "likes": 142404,
+    "comments": 8462,
     "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
-    "posts_in_window": 126,
-    "avg_views_per_post": 34076,
-    "net_new_followers": 10581
+    "posts_in_window": 124,
+    "avg_views_per_post": 34528,
+    "net_new_followers": 10249
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 22 October to 20 December 2026",
+    "source": "Instagram follower insights via Metricool, 23 October to 21 December 2026",
     "male_pct": 69.3,
     "female_pct": 30.7,
     "age": {
@@ -181,7 +181,7 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "followers": 120019
       }
     ],
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "21 December 2026, 16:28 UK time",
-  "updated_iso": "2026-12-21T16:28+00:00",
+  "updated_label": "22 December 2026, 00:37 UK time",
+  "updated_iso": "2026-12-22T00:37+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -230,31 +230,31 @@
   },
   "linkedin": {
     "followers": 5184,
-    "updated": "2026-12-21"
+    "updated": "2026-12-22"
   },
   "facebook": {
-    "followers": 11138,
-    "reel_views": 2616288,
-    "posts_in_window": 93,
-    "avg_views_per_post": 28132,
+    "followers": 11165,
+    "reel_views": 2627977,
+    "posts_in_window": 95,
+    "avg_views_per_post": 27663,
     "note": "likes and comments only",
     "window": {
-      "start": "2026-10-22",
-      "end": "2026-12-20",
+      "start": "2026-10-23",
+      "end": "2026-12-21",
       "days": 60,
-      "label": "22 October to 20 December 2026"
+      "label": "23 October to 21 December 2026"
     },
-    "updated": "2026-12-21"
+    "updated": "2026-12-22"
   },
   "youtube": {
-    "views": 217330,
+    "views": 217307,
     "videos_in_window": null,
     "window": {
-      "start": "2026-10-22",
-      "end": "2026-12-20",
+      "start": "2026-10-23",
+      "end": "2026-12-21",
       "days": 60,
-      "label": "22 October to 20 December 2026"
+      "label": "23 October to 21 December 2026"
     },
-    "updated": "2026-12-21"
+    "updated": "2026-12-22"
   }
 }
