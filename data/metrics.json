@@ -1,56 +1,56 @@
 {
-  "updated": "2026-12-24",
-  "period": "25 October to 23 December 2026",
+  "updated": "2026-12-25",
+  "period": "26 October to 24 December 2026",
   "instagram": {
-    "followers": 120587,
-    "reel_views": 5646876,
-    "shares": 99690,
-    "saves": 55291,
-    "engagement_rate": 7.8,
+    "followers": 120687,
+    "reel_views": 5698723,
+    "shares": 100034,
+    "saves": 55651,
+    "engagement_rate": 7.7,
     "top_videos": [
       {
         "title": "Someone is selling what they claim is the personal data of 10.3...",
         "desc": "Names, birthdays, home addresses, phone numbers and Everyday Rewards card numbers",
-        "views": 408290,
+        "views": 408373,
         "date": "2026-12-07"
       },
       {
         "title": "Shops have been selling out of wind-up radios, but your car probably...",
         "desc": "A BBC story has people worried about a long power cut, and the official advice is three days of basics, an FM radio and...",
-        "views": 346474,
+        "views": 346876,
         "date": "2026-11-09"
       },
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn’t...",
         "desc": "Microsoft has confirmed the problem and hasn’t said when it will be fixed",
-        "views": 325247,
+        "views": 325259,
         "date": "2026-11-12"
       },
       {
         "title": "GCHQ is telling UK organisations to patch this one now",
         "desc": "NemesIIS is a 9.8 critical flaw in Microsoft’s web server stack",
-        "views": 239554,
+        "views": 239809,
         "date": "2026-12-09"
       },
       {
-        "title": "Three days after the FAA put an AI tool in every air traffic control...",
-        "desc": "Nobody has shown the two are linked, and nobody has ruled it out either",
-        "views": 237939,
-        "date": "2026-11-14"
+        "title": "I said I wouldn’t use Meta’s Muse",
+        "desc": "One of you does, and Muse told him it had been reading his WhatsApp messages from his notifications, even with the...",
+        "views": 238927,
+        "date": "2026-12-07"
       }
     ],
     "window": {
-      "start": "2026-10-25",
-      "end": "2026-12-23",
+      "start": "2026-10-26",
+      "end": "2026-12-24",
       "days": 60,
-      "label": "25 October to 23 December 2026"
+      "label": "26 October to 24 December 2026"
     },
-    "posts_in_window": 126,
-    "likes": 167997,
-    "comments": 7264,
-    "avg_views_per_post": 44816,
+    "posts_in_window": 128,
+    "likes": 169783,
+    "comments": 7344,
+    "avg_views_per_post": 44521,
     "engagement_formula": "likes + comments + saves + shares, divided by the reach of each reel",
-    "avg_reach_per_post": 33816
+    "avg_reach_per_post": 33597
   },
   "tiktok": {
     "views": 4178531,
@@ -89,10 +89,10 @@
       }
     ],
     "window": {
-      "start": "2026-10-25",
-      "end": "2026-12-23",
+      "start": "2026-10-26",
+      "end": "2026-12-24",
       "days": 60,
-      "label": "25 October to 23 December 2026"
+      "label": "26 October to 24 December 2026"
     },
     "likes": 139061,
     "comments": 8317,
@@ -100,24 +100,24 @@
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
     "posts_in_window": 126,
     "avg_views_per_post": 33163,
-    "net_new_followers": 10005
+    "net_new_followers": 9950
   },
   "audience": {
-    "source": "Instagram follower insights via Metricool, 25 October to 23 December 2026",
+    "source": "Instagram follower insights via Metricool, 26 October to 24 December 2026",
     "male_pct": 69.3,
     "female_pct": 30.7,
     "age": {
       "25-34": 16.1,
       "35-44": 34.1,
       "45-54": 28.8,
-      "55-64": 14.3,
+      "55-64": 14.4,
       "65+": 4.9
     },
     "age_35_54_pct": 62.9,
     "countries": [
       {
         "name": "United Kingdom",
-        "pct": 32.8
+        "pct": 32.9
       },
       {
         "name": "United States",
@@ -144,7 +144,7 @@
   "updated_pretty": "December 2026",
   "growth": {
     "platform": "Instagram",
-    "gained": 109787,
+    "gained": 109887,
     "window": "February to December 2026",
     "summary": "followers on Instagram in ten months. From 10.8K in February to 121K in December 2026.",
     "note": "February is from my profile on 17 February. Every other point is a Metricool follower count.",
@@ -181,8 +181,8 @@
       },
       {
         "label": "Dec",
-        "date": "2026-12-24",
-        "followers": 120587
+        "date": "2026-12-25",
+        "followers": 120687
       }
     ],
     "start_month": "2026-02",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "24 December 2026, 22:56 UK time",
-  "updated_iso": "2026-12-24T22:56+00:00",
+  "updated_label": "25 December 2026, 06:01 UK time",
+  "updated_iso": "2026-12-25T06:01+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -230,31 +230,31 @@
   },
   "linkedin": {
     "followers": 5204,
-    "updated": "2026-12-24"
+    "updated": "2026-12-25"
   },
   "facebook": {
-    "followers": 11204,
-    "reel_views": 2651468,
-    "posts_in_window": 100,
-    "avg_views_per_post": 26515,
+    "followers": 11221,
+    "reel_views": 2661265,
+    "posts_in_window": 102,
+    "avg_views_per_post": 26091,
     "note": "likes and comments only",
     "window": {
-      "start": "2026-10-25",
-      "end": "2026-12-23",
+      "start": "2026-10-26",
+      "end": "2026-12-24",
       "days": 60,
-      "label": "25 October to 23 December 2026"
+      "label": "26 October to 24 December 2026"
     },
-    "updated": "2026-12-24"
+    "updated": "2026-12-25"
   },
   "youtube": {
-    "views": 410919,
+    "views": 422073,
     "videos_in_window": null,
     "window": {
-      "start": "2026-10-25",
-      "end": "2026-12-23",
+      "start": "2026-10-26",
+      "end": "2026-12-24",
       "days": 60,
-      "label": "25 October to 23 December 2026"
+      "label": "26 October to 24 December 2026"
     },
-    "updated": "2026-12-24"
+    "updated": "2026-12-25"
   }
 }
