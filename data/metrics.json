@@ -53,38 +53,38 @@
     "avg_reach_per_post": 35024
   },
   "tiktok": {
-    "views": 4195229,
-    "shares": 32620,
-    "followers": 36499,
+    "views": 4207571,
+    "shares": 32683,
+    "followers": 36522,
     "top_videos": [
       {
         "title": "Outlook is down for a huge number of people today, and no, it isn't...",
         "desc": "Microsoft has confirmed the problem and hasn't said when it will be fixed",
-        "views": 580470,
+        "views": 580484,
         "date": "2026-11-12"
       },
       {
         "title": "WhatsApp will make iPhones on old iOS update before they can sign...",
         "desc": "Check yours today in Settings, General, Software Update",
-        "views": 314988,
+        "views": 315768,
         "date": "2026-12-02"
       },
       {
         "title": "Hargreaves Lansdown hacked, reportedly through its AI chatbot",
         "desc": "NI numbers and account values taken",
-        "views": 305181,
+        "views": 305294,
         "date": "2026-12-09"
       },
       {
         "title": "Every US flight grounded, three days after an AI tool went live in...",
         "desc": "Coincidence or connected?",
-        "views": 235283,
+        "views": 235330,
         "date": "2026-11-14"
       },
       {
         "title": "Your Woolworths details could be on sale for under two cents",
         "desc": "Here's what scammers can do with them and how to protect yourself",
-        "views": 159713,
+        "views": 159780,
         "date": "2026-12-07"
       }
     ],
@@ -94,13 +94,13 @@
       "days": 60,
       "label": "28 October to 26 December 2026"
     },
-    "likes": 139780,
-    "comments": 8364,
+    "likes": 140298,
+    "comments": 8398,
     "engagement_rate": 4.3,
     "engagement_formula": "likes + comments + shares, divided by views (TikTok does not report saves)",
     "posts_in_window": 123,
-    "avg_views_per_post": 34108,
-    "net_new_followers": 9935
+    "avg_views_per_post": 34208,
+    "net_new_followers": 9958
   },
   "audience": {
     "source": "Instagram follower insights via Metricool, 28 October to 26 December 2026",
@@ -193,8 +193,8 @@
       "tiktok": 4322
     }
   },
-  "updated_label": "27 December 2026, 05:47 UK time",
-  "updated_iso": "2026-12-27T05:47+00:00",
+  "updated_label": "27 December 2026, 13:19 UK time",
+  "updated_iso": "2026-12-27T13:19+00:00",
   "clients": {
     "companies": [
       "General Mills",
@@ -234,9 +234,9 @@
   },
   "facebook": {
     "followers": 11232,
-    "reel_views": 2669903,
+    "reel_views": 2670175,
     "posts_in_window": 102,
-    "avg_views_per_post": 26176,
+    "avg_views_per_post": 26178,
     "note": "likes and comments only",
     "window": {
       "start": "2026-10-28",
